@@ -39,6 +39,7 @@ def main():
     asteroidfield = AsteroidField()
     player = Player()
     player.set_attrs(SCREEN_WIDTH/2, SCREEN_HEIGHT/2, PLAYER_RADIUS)
+    player.gamestate=gamestate
     scoreboard=Scoreboard(gamestate)
     log_event("game_start")
 

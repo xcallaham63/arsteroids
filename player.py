@@ -9,6 +9,7 @@ from constants import (
     PLAYER_TURN_SPEED,
     SHOT_RADIUS,
 )
+import gamestate
 from shot import Shot
 
 
@@ -22,12 +23,18 @@ class Player(CircleShape):
         self.image=pygame.Surface((0,0))
         self.mask_surface=pygame.Surface((0,0))
         self.mask=pygame.mask.from_surface(self.mask_surface)
+        self.gamestate=gamestate.GameState()
 
     def draw(self, screen: pygame.Surface) -> None:
         # screen.blit(self.mask.to_surface(), self.rect)
 
         offset=self.triangle_offset(pygame.Vector2(self.rect.center[0],self.rect.center[1]))
-        pygame.draw.polygon(screen,"white", offset, LINE_WIDTH)
+        iframes=self.gamestate.iframes
+        if iframes>0:
+            color="gray"+(str(iframes%50+50))
+        else:
+            color="white"
+        pygame.draw.polygon(screen,color, offset, LINE_WIDTH)
 
     def move(self, dt: float) -> None:
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
