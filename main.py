@@ -41,6 +41,7 @@ def main():
     player.set_attrs(SCREEN_WIDTH/2, SCREEN_HEIGHT/2, PLAYER_RADIUS)
     player.gamestate=gamestate
     scoreboard=Scoreboard(gamestate)
+    # mouse_sprite=Mouse_sprite()
     log_event("game_start")
 
     while True:
@@ -54,17 +55,8 @@ def main():
         # testing player hitbox
         # screen.blit(player.mask_surface, player.rect)
 
-        # debugging to figure out why my player-asteroid collisions aren't being detected
-        mouse_sprite=Mouse_sprite()
-        mouse_sprite.rect.topleft=pygame.mouse.get_pos()
-        if player.rect.collidepoint(mouse_sprite.rect.topleft):
-            print("mouse collision with player rect detected")
-            if pygame.sprite.collide_mask(player,mouse_sprite):
-                print("actual collision with player detected")
-                rel_x = mouse_sprite.rect.x - player.rect.x
-                rel_y = mouse_sprite.rect.y - player.rect.y
-                if bool(player.mask.get_at((rel_x, rel_y))):
-                    print("the bool worked too")
+        # mouse_sprite.rect.topleft=pygame.mouse.get_pos()
+        # screen.blit(mouse_sprite.image, mouse_sprite.rect)
 
         ast_player_hits: list[pygame.sprite.Sprite] = pygame.sprite.spritecollide(player, asteroids, False, pygame.sprite.collide_mask)
         for asteroid in ast_player_hits:

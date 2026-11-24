@@ -38,9 +38,9 @@ class Player(CircleShape):
 
     def move(self, dt: float) -> None:
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
-        moved = forward * PLAYER_SPEED * dt
+        self.position += forward * PLAYER_SPEED * dt
 
-        self.rect = self.rect.move(moved.x,moved.y)
+        self.rect.center=(round(self.position.x),round(self.position.y))
 
     def rotate(self, dt: float):
         self.rotation += PLAYER_TURN_SPEED*dt
