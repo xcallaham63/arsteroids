@@ -36,11 +36,11 @@ def main():
     Shot.containers = (updatable, drawable, shots)
     Scoreboard.containers = (updatable, drawable)
 
-    asteroidfield = AsteroidField()
+    AsteroidField()
     player = Player()
     player.set_attrs(SCREEN_WIDTH/2, SCREEN_HEIGHT/2, PLAYER_RADIUS)
     player.gamestate=gamestate
-    scoreboard=Scoreboard(gamestate)
+    Scoreboard(gamestate)
     # mouse_sprite=Mouse_sprite()
     log_event("game_start")
 
@@ -67,7 +67,7 @@ def main():
                 log_event("player_hit")
                 if gamestate.lives>1:
                     gamestate.lives-=1
-                    player.rect.center=(int(SCREEN_WIDTH/2),int(SCREEN_HEIGHT/2))
+                    player.teleport(int(SCREEN_WIDTH/2),int(SCREEN_HEIGHT/2))
                     gamestate.iframes=60
                 else:
                     print("Game over!")
