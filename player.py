@@ -1,5 +1,6 @@
 import pygame
 
+import gamestate
 from circleshape import CircleShape
 from constants import (
     LINE_WIDTH,
@@ -9,7 +10,6 @@ from constants import (
     PLAYER_TURN_SPEED,
     SHOT_RADIUS,
 )
-import gamestate
 from shot import Shot
 
 
@@ -28,17 +28,25 @@ class Player(CircleShape):
     def draw(self, screen: pygame.Surface) -> None:
         # screen.blit(self.mask.to_surface(), self.rect)
 
-        offset=self.triangle_offset(pygame.Vector2(self.rect.center[0],self.rect.center[1]))
+        wrap_position=self.wrap_coords(self.radius)
+        if wrap_position!=None:
+            wrap_verteces=self.triangle_offset(wrap_position)
+
+        verteces=self.triangle_offset(self.position)
+
         iframes=self.gamestate.iframes
         if iframes>0:
             color="gray"+(str(iframes%50+50))
         else:
             color="white"
-        pygame.draw.polygon(screen,color, offset, LINE_WIDTH)
+        pygame.draw.polygon(screen,color, verteces, LINE_WIDTH)
+        if "wrap_verteces" in locals():
+            pygame.draw.polygon(screen,color, wrap_verteces, LINE_WIDTH)
 
     def move(self, dt: float) -> None:
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
         self.position += forward * PLAYER_SPEED * dt
+        self.position=self.wraparound()
 
         self.rect.center=(round(self.position.x),round(self.position.y))
 
@@ -65,6 +73,11 @@ class Player(CircleShape):
         shot=Shot()
         shot.set_attrs(self.rect.center[0], self.rect.center[1], SHOT_RADIUS)
         shot.velocity = pygame.Vector2(0,1).rotate(self.rotation)*PLAYER_SHOOT_SPEED
+
+    def teleport(self, x: float, y: float) -> None:
+        self.position.x=x
+        self.position.y=y
+        self.rect.center=(round(self.position.x),round(self.position.y))
 
     def triangle(self) -> list[pygame.Vector2]:
         center=pygame.Vector2(self.rect.center[0],self.rect.center[1])

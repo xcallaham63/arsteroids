@@ -20,6 +20,9 @@ class Asteroid(CircleShape):
         # debug for visually testing the collision mask
         # screen.blit(self.mask_surface, self.rect)
         pygame.draw.circle(screen, "white", self.rect.center, self.radius, LINE_WIDTH)
+        wrap_position=self.wrap_coords(self.radius)
+        if wrap_position!=None:
+            pygame.draw.circle(screen, "white", (round(wrap_position.x), round(wrap_position.y)), self.radius, LINE_WIDTH)
 
     def set_attrs(self, x: float, y: float, radius: float) -> None:
         super().set_attrs(x,y,radius)
@@ -33,6 +36,7 @@ class Asteroid(CircleShape):
 
     def update(self, dt: float) -> None:
         self.position+=self.velocity*dt
+        self.position=self.wraparound()
         self.rect.center=(round(self.position.x),round(self.position.y))
 
     def split(self) -> None:
